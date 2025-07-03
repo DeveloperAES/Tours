@@ -19,7 +19,7 @@ function general_scripts()
 {
     // CSS
     wp_enqueue_style('style', get_stylesheet_uri(), [], '1.0.0', 'all');
-    wp_enqueue_style('main-css', get_template_directory_uri() . '/public/css/app.css', [], '1.0.0', 'all');
+    wp_enqueue_style('main-css', get_template_directory_uri() . '/public/css/app.min.css', [], '1.0.0', 'all');
 
     // JavaScript
     wp_enqueue_script('main-js', get_template_directory_uri() . '/public/js/main.min.js', [], '1.0.0', true);
