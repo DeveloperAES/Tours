@@ -21,8 +21,12 @@ function general_scripts()
     wp_enqueue_style('style', get_stylesheet_uri(), [], '1.0.0', 'all');
     wp_enqueue_style('main-css', get_template_directory_uri() . '/public/css/app.min.css', [], '1.0.0', 'all');
 
+    wp_enqueue_style('accordion-css', CSS . '/accordion.css', [], '1.0.0', 'all');
+
     // JavaScript
     wp_enqueue_script('main-js', get_template_directory_uri() . '/public/js/main.min.js', [], '1.0.0', true);
+    
+    wp_enqueue_script('accordion-js', JS . '/accordion.min.js', [], '1.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'general_scripts');
 
