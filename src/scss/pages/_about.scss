@@ -1,3 +1,264 @@
 @use "base/mixins" as m;
 @use "base/variables" as v;
 
+/* ==========================================================================
+   PÁGINA NOSOTROS (ABOUT US)
+   ========================================================================== */
+
+/* 1. HERO NOSOTROS */
+.about-hero {
+    @include m.page-hero;
+    @include m.spacing-top-76;
+}
+
+/* 2. SECCIÓN NUESTRA HISTORIA Y VALORES */
+.about-story {
+    width: 100%;
+    @include m.padding-block-100;
+    @include m.padding-inline-376;
+    // background-color: v.$light-bg;
+    background-color: v.$body-color;
+
+    &__container {
+        width: 100%;
+        display: grid;
+        align-items: start;
+
+        @media (min-width: v.$main_breakpoint) {
+            grid-template-columns: 1fr 1fr;
+            gap: m.px-to-vw(48px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+        }
+
+        @include m.laptop {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+    }
+
+    /* Columna Izquierda: Texto e Historia */
+    &__content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__title {
+        @include m.bodyTextFs24(v.$font-family-outfit-extra, v.$blue-color);
+        @include m.mb12;
+    }
+
+    &__text {
+        @include m.bodyTextFs16;
+        color: v.$gray-color;
+
+        &:not(:last-child) {
+            @include m.mb8;
+        }
+    }
+
+    /* Fila de Estadísticas / Badges */
+    &__stats {
+        display: flex;
+        align-items: center;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(16px);
+            margin-top: m.px-to-vw(24px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @include m.phone {
+            flex-wrap: wrap;
+        }
+    }
+
+    &__stat-card {
+        background-color: v.$white;
+        border: 1px solid rgba(227, 221, 211, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex: 1;
+
+        @media (min-width: v.$main_breakpoint) {
+            padding: m.px-to-vw(16px);
+            border-radius: m.px-to-vw(22.4px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            padding: 14px;
+            border-radius: 20;
+        }
+    }
+
+    &__stat-number {
+
+        @include m.bodyTextFs24;
+
+
+    }
+
+    &__stat-label {
+        font-family: v.$font-family-dmsans-medium;
+        color: v.$gray-color;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(11px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 11px;
+        }
+    }
+
+    /* Columna Derecha: Tarjetas 2x2 */
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(20px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 16px;
+        }
+
+        @include m.phone {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__card {
+        background-color: v.$white;
+        border: 1px solid rgba(227, 221, 211, 1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        display: flex;
+        flex-direction: column;
+
+        @media (min-width: v.$main_breakpoint) {
+            padding: m.px-to-vw(24px);
+            border-radius: m.px-to-vw(20px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        &-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #FEF3E2;
+
+            @media (min-width: v.$main_breakpoint) {
+                width: m.px-to-vw(44px);
+                height: m.px-to-vw(44px);
+                margin-bottom: m.px-to-vw(16px);
+            }
+
+            @media (max-width: v.$main_breakpoint) {
+                width: 40px;
+                height: 40px;
+                margin-bottom: 12px;
+            }
+
+            .icon {
+                @include m.svg20;
+            }
+        }
+
+        &-title {
+            @include m.bodyTextFs16;
+            font-family: v.$font-family-outfit-bold;
+            color: v.$text-header-color;
+            @include m.mb8;
+        }
+
+        &-text {
+            @include m.bodyTextFs12Regular;
+            color: v.$gray-color;
+            line-height: 1.45;
+        }
+    }
+}
+
+/* 3. BANNER CTA BOTTOM NOSOTROS */
+.about-bottom-cta {
+    width: 100%;
+    @include m.padding-block-56;
+    @include m.padding-inline-376;
+    // background-color: v.$light-bg;   
+    background-color: v.$body-color;
+
+
+    &__card {
+        background-color: v.$light-bg;
+        border: 1px solid rgba(227, 221, 211, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        @media (min-width: v.$main_breakpoint) {
+            padding: m.px-to-vw(40px) m.px-to-vw(32px);
+            border-radius: m.px-to-vw(24px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            padding: 32px 24px;
+            border-radius: 20px;
+        }
+    }
+
+    &__title {
+        @include m.headgin3;
+        color: v.$text-header-color;
+
+        @media (min-width: v.$main_breakpoint) {
+            margin-bottom: m.px-to-vw(24px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            margin-bottom: 20px;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(16px);
+        }
+    }
+
+    &__btn-primary {
+        @include m.btn(v.$orange-color, v.$white);
+    }
+
+    &__btn-secondary {
+        @include m.btn(v.$white, v.$text-header-color);
+        border: 1px solid rgba(227, 221, 211, 1);
+
+        &:hover {
+            background-color: #F2EFE9;
+        }
+    }
+}

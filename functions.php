@@ -45,6 +45,19 @@ if (class_exists('WooCommerce')) {
     require_once get_template_directory() . '/inc/woocommerce/woocommerce-setup.php';
 }
 
+// === ACF Options Page Registration ===
+if (function_exists('acf_add_options_page')) {
+    acf_add_options_page([
+        'page_title'  => 'Opciones Globales del Sitio',
+        'menu_title'  => 'Opciones del Sitio',
+        'menu_slug'   => 'site-general-settings',
+        'capability'  => 'edit_posts',
+        'redirect'    => false,
+        'icon_url'    => 'dashicons-admin-generic',
+        'position'    => 59,
+    ]);
+}
+
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('wp_print_styles', 'print_emoji_styles');
 
@@ -199,15 +212,29 @@ function render_tour_card($product_param = null)
     $price_min = $is_variable ? $product_obj->get_variation_price('min') : $product_obj->get_price();
     $currency_symbol = get_woocommerce_currency_symbol();
 
-    // Campos ACF o valores por defecto
+    // Campos ACF o fallbacks (Etiquetas / Categorías)
     $ubicacion = function_exists('get_field') ? get_field('ubicacion_corta', $product_id) : '';
     if (empty($ubicacion)) {
-        $terms = get_the_terms($product_id, 'product_cat');
-        $ubicacion = (!empty($terms) && !is_wp_error($terms)) ? $terms[0]->name : 'Selva Central';
+        // Buscar primero en etiquetas del producto (product_tag)
+        $tags = get_the_terms($product_id, 'product_tag');
+        if (!empty($tags) && !is_wp_error($tags)) {
+            $ubicacion = $tags[0]->name;
+        } else {
+            // Si no hay etiquetas, buscar en categorías del producto (product_cat)
+            $cats = get_the_terms($product_id, 'product_cat');
+            $ubicacion = (!empty($cats) && !is_wp_error($cats)) ? $cats[0]->name : 'Selva Central';
+        }
     }
 
-    $duracion = function_exists('get_field') ? get_field('duracion_texto', $product_id) : '1 día';
-    $capacidad = function_exists('get_field') ? get_field('capacidad_texto', $product_id) : '2 a 18 personas';
+    $duracion = function_exists('get_field') ? get_field('duracion_texto', $product_id) : '';
+    if (empty($duracion)) {
+        $duracion = '1 día';
+    }
+
+    $capacidad = function_exists('get_field') ? get_field('capacidad_texto', $product_id) : '';
+    if (empty($capacidad)) {
+        $capacidad = '2 a 18 personas';
+    }
     ?>
     <article class="tour-card">
         <a href="<?php echo esc_url($link); ?>" class="tour-card__image-wrap">
@@ -216,24 +243,15 @@ function render_tour_card($product_param = null)
         <div class="tour-card__body">
             <div class="tour-card__meta">
                 <span class="tour-card__meta-item">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M7 12.25C9.9 12.25 11.67 9.33 11.67 6.42C11.67 3.84 9.58 1.75 7 1.75C4.42 1.75 2.33 3.84 2.33 6.42C2.33 9.33 4.1 12.25 7 12.25Z" stroke="#71717A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M7 7.58333C7.64433 7.58333 8.16667 7.061 8.16667 6.41667C8.16667 5.77233 7.64433 5.25 7 5.25C6.35567 5.25 5.83333 5.77233 5.83333 6.41667C5.83333 7.061 6.35567 7.58333 7 7.58333Z" stroke="#71717A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                    <i class="icon icon--location" aria-hidden="true"></i>
                     <span><?php echo esc_html($ubicacion); ?></span>
                 </span>
                 <span class="tour-card__meta-item">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M7 12.8333C10.2217 12.8333 12.8333 10.2217 12.8333 7C12.8333 3.77834 10.2217 1.16667 7 1.16667C3.77834 1.16667 1.16667 3.77834 1.16667 7C1.16667 10.2217 3.77834 12.8333 7 12.8333Z" stroke="#71717A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M7 3.5V7L9.33333 8.16667" stroke="#71717A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                    <i class="icon icon--clock" aria-hidden="true"></i>
                     <span><?php echo esc_html($duracion); ?></span>
                 </span>
                 <span class="tour-card__meta-item">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.91667 12.25V11.0833C9.91667 10.4645 9.67083 9.87101 9.23325 9.43342C8.79566 8.99583 8.20217 8.75 7.58333 8.75H3.5C2.88116 8.75 2.28767 8.99583 1.85008 9.43342C1.4125 9.87101 1.16667 10.4645 1.16667 11.0833V12.25" stroke="#71717A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M5.54167 6.41667C6.82933 6.41667 7.875 5.371 7.875 4.08333C7.875 2.79567 6.82933 1.75 5.54167 1.75C4.25401 1.75 3.20833 2.79567 3.20833 4.08333C3.20833 5.371 4.25401 6.41667 5.54167 6.41667Z" stroke="#71717A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                    <i class="icon icon--users" aria-hidden="true"></i>
                     <span><?php echo esc_html($capacidad); ?></span>
                 </span>
             </div>

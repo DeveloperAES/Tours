@@ -1,0 +1,41 @@
+@use "base/mixins" as m;
+@use "base/variables" as v;
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #32B364;
+    color: v.$white;
+    text-decoration: none;
+    font-family: v.$font-family-dmsans-medium;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+
+    @media (min-width: v.$main_breakpoint) {
+        bottom: m.px-to-vw(24px);
+        right: m.px-to-vw(24px);
+        gap: m.px-to-vw(8px);
+        font-size: m.px-to-vw(14px);
+        padding: m.px-to-vw(10px) m.px-to-vw(18px);
+        border-radius: m.px-to-vw(50px);
+    }
+
+    &:hover {
+        background-color: #20BA5A;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+    }
+
+    .icon {
+        @include m.svg16;
+        filter: brightness(0) invert(1);
+    }
+}

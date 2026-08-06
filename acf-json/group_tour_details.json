@@ -1,0 +1,85 @@
+{
+    "key": "group_tour_details",
+    "title": "Detalles del Tour",
+    "fields": [
+        {
+            "key": "field_ubicacion_corta",
+            "label": "Ubicación Corta",
+            "name": "ubicacion_corta",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Ubicación breve para mostrar en la tarjeta del tour (Ej: Oxapampa, Pozuzo, La Merced - Chanchamayo). Si se deja vacío, usará las etiquetas o categorías del producto.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Ej: Oxapampa",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_duracion_texto",
+            "label": "Duración del Tour",
+            "name": "duracion_texto",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Texto de duración (Ej: 1 día, Medio día, 2 días \/ 1 noche).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "1 día",
+            "maxlength": "",
+            "placeholder": "Ej: 2 días \/ 1 noche",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_capacidad_texto",
+            "label": "Capacidad de Personas",
+            "name": "capacidad_texto",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Rango de personas o capacidad (Ej: 2 a 18 personas).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "2 a 18 personas",
+            "maxlength": "",
+            "placeholder": "Ej: 2 a 18 personas",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "product"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Campos personalizados de ACF para productos WooCommerce (Tours y Paquetes de Viaje).",
+    "show_in_rest": 0,
+    "modified": 1785979239
+}

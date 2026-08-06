@@ -18,6 +18,30 @@
 }
 
 @font-face {
+    font-family: 'DMSans-Bold';
+    src: url('../../fonts/DMSans-Bold.ttf') format('opentype');
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+@font-face {
+    font-family: 'Outfit-Regular';
+    src: url('../../fonts/OutfitRegular.ttf') format('opentype');
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: 'Outfit-Medium';
+    src: url('../../fonts/OutfitMedium.ttf') format('opentype');
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
     font-family: 'Outfit-Bold';
     src: url('../../fonts/OutfitBold.ttf') format('opentype');
     font-style: normal;
@@ -51,9 +75,13 @@ $main_breakpoint: map-get($breakpoints, main_breakpoint);
 $below_laptop: $laptop - 1px;
 
 $font-family-outfit-extra: 'Outfit-ExtraBold', sans-serif;
-$font-family-outfit: 'Outfit-Bold', sans-serif;
+$font-family-outfit-bold: 'Outfit-Bold', sans-serif;
+$font-family-outfit-regular: 'Outfit-Regular', sans-serif;
+$font-family-outfit-medium: 'Outfit-Medium', sans-serif;
+
 $font-family-dmsans: 'DMSans-Regular', sans-serif;
 $font-family-dmsans-medium: 'DMSans-Medium', sans-serif;
+$font-family-dmsans-bold: 'DMSans-Bold', sans-serif;
 
 
 
@@ -67,3 +95,5 @@ $white: #FFFFFF;
 $text-header-color: #0A122A;
 $orange-color: #F26900;
 $blue-color: #0B1538;
+$gray-color: #535B6C;
+$border-color: #E3DDD3;

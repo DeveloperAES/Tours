@@ -65,7 +65,7 @@
     }
 
     &__title {
-        font-family: v.$font-family-outfit;
+        font-family: v.$font-family-outfit-bold;
         font-size: 2.25rem;
         color: v.$text-header-color;
         margin: 0 0 1rem 0;
@@ -107,7 +107,7 @@
         margin-bottom: 2.5rem;
 
         &-title {
-            font-family: v.$font-family-outfit;
+            font-family: v.$font-family-outfit-bold;
             font-size: 1.35rem;
             color: v.$text-header-color;
             margin: 0 0 1.25rem 0;
@@ -167,7 +167,7 @@
         }
 
         &-title {
-            font-family: v.$font-family-outfit;
+            font-family: v.$font-family-outfit-bold;
             font-size: 1.05rem;
             color: v.$text-header-color;
             margin: 0.15rem 0 0.25rem 0;
@@ -198,7 +198,7 @@
         border: 1px solid #F4F4F5;
 
         &-title {
-            font-family: v.$font-family-outfit;
+            font-family: v.$font-family-outfit-bold;
             font-size: 1.1rem;
             color: v.$text-header-color;
             margin: 0 0 1rem 0;
@@ -245,7 +245,7 @@
     }
 
     &__price-amount {
-        font-family: v.$font-family-outfit;
+        font-family: v.$font-family-outfit-bold;
         font-size: 2.25rem;
         font-weight: 700;
         color: v.$orange-color;

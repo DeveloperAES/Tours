@@ -51,6 +51,10 @@ if (empty($dynamic_extras)) {
 }
 ?>
 
+<!-- Flatpickr CSS & JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 <div class="checkout-page">
     <div class="checkout-page__container">
 
@@ -67,34 +71,48 @@ if (empty($dynamic_extras)) {
                 <!-- Columna Izquierda: Los Pasos de Reserva -->
                 <div class="checkout-page__steps">
 
-                    <!-- PASO 1: Fecha de salida -->
+                    <!-- PASO 1: Fecha de salida con Calendario Inline (Figma Style) -->
                     <div class="checkout-step">
                         <div class="checkout-step__header">
                             <span class="checkout-step__number">1</span>
                             <h2 class="checkout-step__title">Elige la fecha de salida</h2>
                         </div>
                         <div class="checkout-step__content checkout-step__content--flex">
-                            <div class="checkout-step__field" style="flex: 1;">
-                                <label for="tour_travel_date">Fecha de viaje *</label>
-                                <input type="date" name="tour_travel_date" id="tour_travel_date" class="checkout-step__input" min="<?php echo date('Y-m-d'); ?>" required>
+                            
+                            <!-- Contenedor del Calendario Inline Flatpickr -->
+                            <div class="checkout-calendar-wrap">
+                                <input type="hidden" name="tour_travel_date" id="tour_travel_date" required>
+                                <div id="tour_calendar_inline"></div>
                             </div>
 
-                            <!-- Leyenda de Fechas con Recargo (Configurables en WordPress Admin -> Recargos Tour) -->
-                            <?php 
-                            $seasons_legend = function_exists('get_tour_season_surcharges') ? get_tour_season_surcharges() : [];
-                            if (!empty($seasons_legend)) : ?>
-                                <div class="checkout-seasons-box">
-                                    <span class="checkout-seasons-box__title">📅 Fechas con recargo por temporada:</span>
+                            <!-- Leyenda Informativa de Fecha Seleccionada y Recargos -->
+                            <div class="checkout-seasons-box">
+                                <div class="checkout-seasons-box__selected">
+                                    <span class="checkout-seasons-box__icon">📅</span>
+                                    <span id="selected_date_display" class="checkout-seasons-box__date-text">Sin fecha seleccionada</span>
+                                </div>
+
+                                <?php 
+                                $current_product_id = null;
+                                foreach (WC()->cart->get_cart() as $c_item) {
+                                    $current_product_id = $c_item['product_id'];
+                                    break;
+                                }
+                                $product_seasons = $current_product_id ? get_post_meta($current_product_id, '_tour_season_prices_rules', true) : [];
+                                if (!empty($product_seasons) && is_array($product_seasons)) : ?>
+                                    <div class="checkout-seasons-box__divider"></div>
+                                    <span class="checkout-seasons-box__title">Fechas con recargo / precio especial:</span>
                                     <ul class="checkout-seasons-box__list">
-                                        <?php foreach ($seasons_legend as $s_item) : ?>
+                                        <?php foreach ($product_seasons as $ps_item) : ?>
                                             <li>
-                                                <span><?php echo esc_html($s_item['nombre']); ?></span>
-                                                <strong>+<?php echo esc_html($s_item['porcentaje']); ?>%</strong>
+                                                <span><?php echo esc_html($ps_item['nombre']); ?> (<?php echo date('d/m', strtotime($ps_item['start_date'])); ?> - <?php echo date('d/m', strtotime($ps_item['end_date'])); ?>)</span>
+                                                <strong>S/ <?php echo esc_html($ps_item['precio']); ?></strong>
                                             </li>
                                         <?php endforeach; ?>
                                     </ul>
-                                </div>
-                            <?php endif; ?>
+                                <?php endif; ?>
+                            </div>
+
                         </div>
                     </div>
 
@@ -126,7 +144,6 @@ if (empty($dynamic_extras)) {
                                 
                                 if (empty($nombre)) continue;
                                 
-                                // Codificar los datos del extra para el cálculo del fee dinámico
                                 $extra_value = base64_encode(json_encode([
                                     'nombre' => $nombre,
                                     'precio' => $precio
@@ -213,9 +230,44 @@ if (empty($dynamic_extras)) {
 
 <?php do_action('woocommerce_after_checkout_form', $checkout); ?>
 
+<!-- Script de Inicialización de Flatpickr Inline -->
 <script type="text/javascript">
 jQuery(document).ready(function($) {
-    $(document).on('change input', '#tour_passengers, input[name="tour_extras[]"], #tour_travel_date', function() {
+    const spanishLocale = {
+        firstDayOfWeek: 1,
+        weekdays: {
+            shorthand: ['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'],
+            longhand: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'],
+        },
+        months: {
+            shorthand: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+            longhand: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+        },
+    };
+
+    if (typeof flatpickr !== 'undefined') {
+        flatpickr("#tour_calendar_inline", {
+            inline: true,
+            minDate: "today",
+            locale: spanishLocale,
+            dateFormat: "Y-m-d",
+            onChange: function(selectedDates, dateStr, instance) {
+                $("#tour_travel_date").val(dateStr);
+                
+                if (selectedDates.length > 0) {
+                    const dateObj = selectedDates[0];
+                    const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                    const formattedDisplay = dateObj.toLocaleDateString('es-ES', options);
+                    $("#selected_date_display").text(formattedDisplay).css({"color": "#F26900", "font-weight": "700"});
+                }
+                
+                // Actualizar WooCommerce Checkout vía AJAX
+                $(document.body).trigger('update_checkout');
+            }
+        });
+    }
+
+    $(document).on('change input', '#tour_passengers, input[name="tour_extras[]"]', function() {
         $(document.body).trigger('update_checkout');
     });
 });

@@ -1,3 +1,255 @@
 @use "base/mixins" as m;
 @use "base/variables" as v;
 
+/* ==========================================================================
+   PÁGINA DE CONTACTO (CONTACT US)
+   ========================================================================== */
+
+/* 1. HERO CONTACTO */
+.contact-hero {
+    @include m.page-hero;
+    @include m.spacing-top-76;
+}
+
+/* 2. SECCIÓN PRINCIPAL DE CONTACTO */
+.contact-main {
+    width: 100%;
+    @include m.padding-block-100;
+    @include m.padding-inline-376;
+    background-color: v.$body-color;
+
+    &__container {
+        width: 100%;
+        display: grid;
+        align-items: start;
+
+        @media (min-width: v.$main_breakpoint) {
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: m.px-to-vw(32px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @include m.laptop {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+    }
+}
+
+/* Contenedor del Formulario (Placeholder / Estructura preparada) */
+.contact-form-box {
+    background-color: v.$white;
+    border: 1px solid rgba(227, 221, 211, 1);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+
+    @media (min-width: v.$main_breakpoint) {
+        padding: m.px-to-vw(32px);
+        border-radius: m.px-to-vw(24px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        padding: 24px;
+        border-radius: 20px;
+    }
+
+    &__group {
+        display: flex;
+        flex-direction: column;
+        @include m.mb12;
+
+        &--row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+
+            @media (min-width: v.$main_breakpoint) {
+                gap: m.px-to-vw(16px);
+            }
+        }
+    }
+
+    &__label {
+        font-family: v.$font-family-dmsans-medium;
+        color: v.$text-header-color;
+        @include m.mb8;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(13px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 13px;
+        }
+    }
+
+    &__input,
+    &__select,
+    &__textarea {
+        width: 100%;
+        background-color: #F8F6F2;
+        border: 1px solid rgba(227, 221, 211, 0.6);
+        font-family: v.$font-family-dmsans;
+        color: v.$text-header-color;
+
+        @media (min-width: v.$main_breakpoint) {
+            padding: m.px-to-vw(12px) m.px-to-vw(16px);
+            border-radius: m.px-to-vw(16px);
+            font-size: m.px-to-vw(14px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: v.$orange-color;
+        }
+
+        &::placeholder {
+            color: #A0A5B1;
+        }
+    }
+
+    &__textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    &__submit {
+        @include m.btn(#25D366, v.$white);
+        margin-top: 8px;
+
+        &:hover {
+            background-color: #20BA5A;
+        }
+    }
+}
+
+/* Columna Derecha: Tarjetas de Información */
+.contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @media (min-width: v.$main_breakpoint) {
+        gap: m.px-to-vw(20px);
+    }
+}
+
+.contact-card {
+    background-color: v.$white;
+    border: 1px solid rgba(227, 221, 211, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+
+    @media (min-width: v.$main_breakpoint) {
+        padding: m.px-to-vw(28px) m.px-to-vw(24px);
+        border-radius: m.px-to-vw(20px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    &--payment {
+        background-color: v.$light-bg;
+    }
+
+    &__title {
+        @include m.bodyTextFs18;
+        font-family: v.$font-family-outfit-bold;
+        color: v.$text-header-color;
+
+        @media (min-width: v.$main_breakpoint) {
+            margin-bottom: m.px-to-vw(20px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            margin-bottom: 16px;
+        }
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(16px);
+        }
+    }
+
+    &__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(12px);
+        }
+    }
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: #FEF3E2;
+        flex-shrink: 0;
+
+        @media (min-width: v.$main_breakpoint) {
+            width: m.px-to-vw(32px);
+            height: m.px-to-vw(32px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            width: 28px;
+            height: 28px;
+        }
+
+        .icon {
+            @include m.svg16;
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__label {
+        font-family: v.$font-family-outfit-bold;
+        color: v.$text-header-color;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(13px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 13px;
+        }
+    }
+
+    &__value {
+        @include m.bodyTextFs12Regular;
+        color: v.$gray-color;
+        text-decoration: none;
+
+        &:hover {
+            color: v.$orange-color;
+        }
+    }
+
+    &__text {
+        @include m.bodyTextFs12Regular;
+        color: v.$gray-color;
+        line-height: 1.5;
+    }
+}
