@@ -31,7 +31,7 @@
     }
 }
 
-@mixin fullWH{
+@mixin fullWH {
     width: 100%;
     height: 100%;
 }
@@ -40,7 +40,7 @@
     transition: all $s ease;
 }
 
-@mixin flex($prop, $gap: 0){
+@mixin flex($prop, $gap: 0) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -48,29 +48,29 @@
     gap: $gap;
 }
 
-@mixin grid($n, $gap: 0){
+@mixin grid($n, $gap: 0) {
     display: grid;
     grid-template-columns: repeat($n, 1fr);
     grid-gap: $gap;
 }
 
-@mixin centerX{
+@mixin centerX {
     left: 50%;
     transform: translateX(-50%);
 }
 
-@mixin centerY{
+@mixin centerY {
     top: 50%;
     transform: translateY(-50%);
 }
 
-@mixin centerXY{
+@mixin centerXY {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
 }
 
-@mixin square($size){
+@mixin square($size) {
     display: block;
     width: $size;
     height: $size;
@@ -79,7 +79,7 @@
     object-position: center;
 }
 
-@mixin lines($n){
+@mixin lines($n) {
     display: -webkit-box;
     -webkit-line-clamp: $n;
     -webkit-box-orient: vertical;
@@ -93,4 +93,293 @@
     $base: 1920;
     $res: calc(($num / $base) * 100 * 1vw);
     @return $res;
+}
+
+@mixin spacing-top-76 {
+    @media (min-width: v.$main_breakpoint) {
+        margin-top: px-to-vw(76px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        margin-top: 54px;
+    }
+
+    @media (max-width: v.$tablet) {
+        margin-top: 36px;
+    }
+}
+
+@mixin svg16 {
+    @media (min-width: v.$main_breakpoint) {
+        width: px-to-vw(16px);
+        height: px-to-vw(16px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        width: 16px;
+        height: 16px;
+    }
+
+    @media (max-width: v.$laptop) {
+        width: 14px;
+        height: 14px;
+    }
+
+    @media (max-width: v.$tablet) {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+@mixin svg14 {
+    @media (min-width: v.$main_breakpoint) {
+        width: px-to-vw(14px);
+        height: px-to-vw(14px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        width: 14px;
+        height: 14px;
+    }
+
+    @media (max-width: v.$laptop) {
+        width: 12px;
+        height: 12px;
+    }
+
+    @media (max-width: v.$tablet) {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@mixin padding-block-14 {
+    @media (min-width: v.$main_breakpoint) {
+        padding-top: px-to-vw(14px);
+        padding-bottom: px-to-vw(14px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+
+@mixin padding-inline-120($left: true, $right: true, $top: false, $bottom: false) {
+    @media (min-width: v.$main_breakpoint) {
+        @if $left {
+            padding-left: px-to-vw(120px);
+        }
+
+        @if $right {
+            padding-right: px-to-vw(120px);
+        }
+
+        @if $top {
+            padding-top: px-to-vw(120px);
+        }
+
+        @if $bottom {
+            padding-bottom: px-to-vw(120px);
+        }
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        @if $left {
+            padding-left: 80px;
+        }
+
+        @if $right {
+            padding-right: 80px;
+        }
+
+        @if $top {
+            padding-top: 80px;
+        }
+
+        @if $bottom {
+            padding-bottom: 80px;
+        }
+    }
+
+    @media (max-width: v.$laptop) {
+        @if $left {
+            padding-left: 60px;
+        }
+
+        @if $right {
+            padding-right: 60px;
+        }
+
+        @if $top {
+            padding-top: 60px;
+        }
+
+        @if $bottom {
+            padding-bottom: 60px;
+        }
+    }
+
+    @media (max-width: v.$tablet) {
+        @if $left {
+            padding-left: 4%;
+        }
+
+        @if $right {
+            padding-right: 4%;
+        }
+
+        @if $top {
+            padding-top: 40px;
+        }
+
+        @if $bottom {
+            padding-bottom: 40px;
+        }
+    }
+}
+
+@mixin padding-block-100($top: true, $bottom: true, $left: false, $right: false) {
+    @media (min-width: v.$main_breakpoint) {
+        @if $top {
+            padding-top: px-to-vw(100px);
+        }
+
+        @if $bottom {
+            padding-bottom: px-to-vw(100px);
+        }
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        @if $top {
+            padding-top: 100px;
+        }
+
+        @if $bottom {
+            padding-bottom: 100px;
+        }
+    }
+
+    @media (max-width: v.$laptop) {
+        @if $top {
+            padding-top: 80px;
+        }
+
+        @if $bottom {
+            padding-bottom: 80px;
+        }
+    }
+
+    @media (max-width: v.$tablet) {
+        @if $top {
+            padding-top: 60px;
+        }
+
+        @if $bottom {
+            padding-bottom: 60px;
+        }
+    }
+
+    @media (max-width: v.$phone) {
+        @if $top {
+            padding-top: 40px;
+        }
+
+        @if $bottom {
+            padding-bottom: 40px;
+        }
+    }
+}
+
+@mixin heading1($fontFamily: v.$font-family-outfit-extra) {
+
+    color: v.$white;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-family: $fontFamily;
+        font-size: px-to-vw(60px);
+        line-height: px-to-vw(63px);
+        letter-spacing: px-to-vw(-1.2px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 48px;
+        line-height: 48px;
+        letter-spacing: -0.96px;
+    }
+
+    @media (max-width: v.$laptop) {
+        font-size: 36px;
+        line-height: 42px;
+    }
+
+    @media (max-width: v.$tablet) {
+        font-size: 20px;
+        line-height: 24px;
+    }
+}
+
+@mixin bodyTextLink($color: v.$text-header-color) {
+    font-family: v.$font-family-dmsans-medium;
+
+    text-decoration: none;
+    color: $color;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-size: px-to-vw(14px);
+        line-height: px-to-vw(20px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    @media (max-width: v.$tablet) {
+        font-size: 10px;
+        line-height: 1.2em;
+    }
+}
+
+@mixin bodyTextFs12($fontFamily: v.$font-family-dmsans-medium, $color: v.$white) {
+    font-family: $fontFamily;
+    color: $color;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-size: px-to-vw(12px);
+        line-height: px-to-vw(16px);
+        letter-spacing: px-to-vw(2.16px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 10px;
+        line-height: 1.2em;
+        letter-spacing: 1.8px;
+    }
+
+    @media (max-width: v.$tablet) {
+        font-size: 8px;
+        line-height: 12px;
+    }
+}
+
+@mixin bodyTextFs18($fontFamily: v.$font-family-dmsans, $color: v.$text-color) {
+    font-family: $fontFamily;
+    color: $color;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-size: px-to-vw(18px);
+        line-height: px-to-vw(28px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    @media (max-width: v.$tablet) {
+        font-size: 14px;
+        line-height: 20px;
+    }
 }

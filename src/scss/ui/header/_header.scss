@@ -1,6 +1,197 @@
 @use "base/mixins" as m;
 @use "base/variables" as v;
 
-.header{
-    
+.header {
+    background-color: v.$body-color;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10;
+
+
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        @include m.padding-inline-120;
+        @include m.padding-block-14;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+
+        text-decoration: none;
+
+        @media (min-width: v.$main_breakpoint) {
+            width: m.px-to-vw(268px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            width: 200px;
+        }
+
+
+        &-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        &-text {
+            font-family: v.$font-family-outfit;
+            font-size: 1.25rem;
+            color: v.$blue-color;
+            font-weight: 700;
+        }
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+    }
+
+    &__menu {
+        display: flex;
+        align-items: center;
+
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(12px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 12px;
+        }
+    }
+
+    &__item {
+        position: relative;
+
+        &.current-menu-item,
+        &.current_page_item,
+        &--active {
+            .header__link {
+                background-color: v.$light-bg;
+                font-weight: 600;
+            }
+        }
+
+        &--has-children {
+            &:hover {
+                .header__submenu {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+            }
+        }
+    }
+
+    &__link {
+        @include m.bodyTextLink;
+        transition: all 0.3s ease;
+
+        @media (min-width: v.$main_breakpoint) {
+            padding: m.px-to-vw(8px) m.px-to-vw(16px);
+            border-radius: m.px-to-vw(24px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            padding: 8px 16px;
+            border-radius: 24px;
+        }
+
+        &:hover {
+            background-color: v.$light-bg;
+        }
+    }
+
+    &__submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 200px;
+        background-color: v.$white;
+        border-radius: 12px;
+        padding: 0.5rem 0;
+        margin-top: 0.5rem;
+        list-style: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+        z-index: 10;
+
+        &-item {
+            display: block;
+        }
+
+        &-link {
+            display: block;
+            padding: 0.65rem 1.25rem;
+            color: v.$text-header-color;
+            font-family: v.$font-family-dmsans;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background-color: v.$light-bg;
+                color: v.$orange-color;
+            }
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        @include m.bodyTextLink;
+        transition: all 0.3s ease;
+
+        @media screen and (min-width:v.$main_breakpoint) {
+            padding: m.px-to-vw(12px) m.px-to-vw(20px);
+            border-radius: m.px-to-vw(24px);
+            gap: m.px-to-vw(8px);
+        }
+
+        @media screen and (max-width:v.$main_breakpoint) {
+            padding: 10px 18px;
+            border-radius: 24px;
+            gap: 8px;
+        }
+
+
+
+        &--cta {
+            background-color: v.$orange-color;
+            color: v.$white;
+
+            &:hover {
+                background-color: v.$blue-color;
+                transform: translateY(-1px);
+            }
+        }
+
+        &-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include m.svg16;
+        }
+
+        &-text {
+            line-height: 1;
+        }
+    }
 }

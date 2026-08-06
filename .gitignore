@@ -1,7 +1,20 @@
 src/node_modules
+npm-debug.log
+yarn-error.log
+
+# Mac / Windows system files
+.DS_Store
+Thumbs.db
+
+# Media and archives
 *.zip
+*.tar.gz
 *.mp4
 *.m4v
-public
-public/css
-public/js
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Skills
+.kombai
