@@ -7,8 +7,8 @@
     position: fixed;
     left: 0;
     top: 0;
-    z-index: 10;
-
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
 
     &__container {
         display: flex;
@@ -16,12 +16,16 @@
         align-items: center;
         @include m.padding-inline-120;
         @include m.padding-block-14;
+
+        @media (max-width: v.$ipad) {
+            padding-inline: 20px;
+            padding-block: 12px;
+        }
     }
 
     &__logo {
         display: flex;
         align-items: center;
-
         text-decoration: none;
 
         @media (min-width: v.$main_breakpoint) {
@@ -32,6 +36,9 @@
             width: 200px;
         }
 
+        @media (max-width: v.$ipad) {
+            width: 180px;
+        }
 
         &-img {
             width: 100%;
@@ -47,15 +54,99 @@
         }
     }
 
+    /* Botón Hamburguesa Mobile / iPad */
+    &__toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 26px;
+        height: 18px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 101;
+
+        @media (max-width: v.$ipad) {
+            display: flex;
+        }
+
+        &-line {
+            width: 100%;
+            height: 2.5px;
+            background-color: v.$text-header-color;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+    }
+
+    /* Navegación Principal (Desktop & Mobile/iPad Drawer Modal) */
     &__nav {
         display: flex;
         align-items: center;
+
+        @media (max-width: v.$ipad) {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: v.$white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            flex-direction: column;
+            align-items: stretch;
+            padding: 20px 24px 32px 24px;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 102;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+
+            &--open {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+        }
     }
 
+    /* Cabecera del Drawer Modal en Mobile/iPad */
+    &__drawer-head {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(227, 221, 211, 0.5);
+
+        @media (max-width: v.$ipad) {
+            display: flex;
+        }
+    }
+
+    &__drawer-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: v.$white;
+        border: 1px solid rgba(227, 221, 211, 1);
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background-color: v.$light-bg;
+            border-color: v.$orange-color;
+        }
+    }
+
+    /* Menú de Enlaces */
     &__menu {
         display: flex;
         align-items: center;
-
         list-style: none;
         margin: 0;
         padding: 0;
@@ -67,6 +158,13 @@
         @media (max-width: v.$main_breakpoint) {
             gap: 12px;
         }
+
+        @media (max-width: v.$ipad) {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
     }
 
     &__item {
@@ -76,17 +174,20 @@
         &.current_page_item,
         &--active {
             .header__link {
-                background-color: v.$light-bg;
-                font-weight: 600;
+                background-color: #F4F1EA;
+                font-family: v.$font-family-dmsans-bold;
+                color: v.$text-header-color;
             }
         }
 
         &--has-children {
-            &:hover {
-                .header__submenu {
-                    opacity: 1;
-                    visibility: visible;
-                    transform: translateY(0);
+            @media (min-width: v.$ipad) {
+                &:hover {
+                    .header__submenu {
+                        opacity: 1;
+                        visibility: visible;
+                        transform: translateY(0);
+                    }
                 }
             }
         }
@@ -95,6 +196,7 @@
     &__link {
         @include m.bodyTextLink;
         transition: all 0.3s ease;
+        display: block;
 
         @media (min-width: v.$main_breakpoint) {
             padding: m.px-to-vw(8px) m.px-to-vw(16px);
@@ -104,6 +206,12 @@
         @media (max-width: v.$main_breakpoint) {
             padding: 8px 16px;
             border-radius: 24px;
+        }
+
+        @media (max-width: v.$ipad) {
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 16px;
         }
 
         &:hover {
@@ -128,6 +236,16 @@
         transition: all 0.3s ease;
         z-index: 10;
 
+        @media (max-width: v.$ipad) {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            box-shadow: none;
+            background-color: transparent;
+            padding: 4px 0 4px 16px;
+        }
+
         &-item {
             display: block;
         }
@@ -151,27 +269,38 @@
     &__actions {
         display: flex;
         align-items: center;
+
+        @media (max-width: v.$ipad) {
+            width: 100%;
+        }
     }
 
     &__btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         @include m.bodyTextLink;
         transition: all 0.3s ease;
+        text-decoration: none;
 
-        @media screen and (min-width:v.$main_breakpoint) {
+        @media screen and (min-width: v.$main_breakpoint) {
             padding: m.px-to-vw(12px) m.px-to-vw(20px);
             border-radius: m.px-to-vw(24px);
             gap: m.px-to-vw(8px);
         }
 
-        @media screen and (max-width:v.$main_breakpoint) {
+        @media screen and (max-width: v.$main_breakpoint) {
             padding: 10px 18px;
             border-radius: 24px;
             gap: 8px;
         }
 
-
+        @media (max-width: v.$ipad) {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-size: 16px;
+        }
 
         &--cta {
             background-color: v.$orange-color;
@@ -192,6 +321,23 @@
 
         &-text {
             line-height: 1;
+        }
+    }
+
+    /* Fondo Oscuro Backdrop al abrir drawer */
+    &__backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(11, 21, 56, 0.4);
+        backdrop-filter: blur(2px);
+        z-index: 99;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+
+        &--active {
+            display: block;
+            opacity: 1;
         }
     }
 }

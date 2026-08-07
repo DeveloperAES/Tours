@@ -1,0 +1,189 @@
+@use "base/mixins" as m;
+@use "base/variables" as v;
+
+.tours-archive-page {
+    width: 100%;
+    background-color: v.$body-color;
+}
+
+/* ==========================================================================
+   HERO HEADER DE CATALOGO (AZUL NOCHE FIGMA)
+   ========================================================================== */
+.tours-archive-hero {
+    background-color: #0B1437;
+    color: v.$white;
+    width: 100%;
+
+    @media (min-width: v.$main_breakpoint) {
+        padding-block: m.px-to-vw(120px) m.px-to-vw(64px);
+        padding-inline: m.px-to-vw(120px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        padding-block: 100px 48px;
+        padding-inline: 24px;
+    }
+
+    &__container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-family: v.$font-family-outfit-bold;
+        color: v.$white;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(44px);
+            line-height: m.px-to-vw(52px);
+            margin-bottom: m.px-to-vw(16px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 32px;
+            line-height: 40px;
+            margin-bottom: 12px;
+        }
+    }
+
+    &__description {
+        font-family: v.$font-family-dmsans;
+        color: #A0A5B1;
+        margin: 0;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(16px);
+            line-height: m.px-to-vw(24px);
+            max-width: m.px-to-vw(640px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 15px;
+            line-height: 22px;
+            max-width: 100%;
+        }
+    }
+}
+
+/* ==========================================================================
+   SECCION PRINCIPAL DEL CATALOGO (PESTAÑAS & GRID)
+   ========================================================================== */
+.tours-archive-main {
+    width: 100%;
+
+    @media (min-width: v.$main_breakpoint) {
+        padding-block: m.px-to-vw(48px) m.px-to-vw(96px);
+        padding-inline: m.px-to-vw(120px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        padding-block: 36px 64px;
+        padding-inline: 24px;
+    }
+
+    &__container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+}
+
+/* Pestañas de Filtro (Category Pills) */
+.tours-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    @media (min-width: v.$main_breakpoint) {
+        gap: m.px-to-vw(12px);
+        margin-bottom: m.px-to-vw(40px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: v.$white;
+        border: 1px solid rgba(227, 221, 211, 1);
+        font-family: v.$font-family-outfit-bold;
+        color: v.$text-header-color;
+        cursor: pointer;
+        transition: all 0.25s ease;
+
+        @media (min-width: v.$main_breakpoint) {
+            padding: m.px-to-vw(10px) m.px-to-vw(22px);
+            border-radius: m.px-to-vw(50px);
+            font-size: m.px-to-vw(14px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+
+        &:hover {
+            border-color: v.$orange-color;
+            color: v.$orange-color;
+        }
+
+        &--active {
+            background-color: v.$orange-color;
+            color: v.$white;
+            border-color: v.$orange-color;
+            box-shadow: 0 4px 16px rgba(242, 105, 0, 0.25);
+
+            &:hover {
+                color: v.$white;
+                background-color: v.$orange-color;
+            }
+        }
+    }
+}
+
+/* Grid de Tarjetas de Tours */
+.tours-archive-grid {
+    display: grid;
+
+    @media (min-width: v.$main_breakpoint) {
+        grid-template-columns: repeat(3, 1fr);
+        gap: m.px-to-vw(24px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    @media (max-width: v.$laptop) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: v.$phone) {
+        grid-template-columns: 1fr;
+    }
+
+    &__item {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    &__empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        @include m.bodyTextFs16(v.$font-family-dmsans, v.$gray-color);
+
+        @media (min-width: v.$main_breakpoint) {
+            padding-block: m.px-to-vw(48px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            padding-block: 40px;
+        }
+    }
+}

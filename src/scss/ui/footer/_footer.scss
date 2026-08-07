@@ -1,6 +1,300 @@
 @use "base/mixins" as m;
 @use "base/variables" as v;
 
-.footer{
-    
+.footer {
+    background-color: #0B1437;
+    color: #A0A5B1;
+
+    @media (min-width: v.$main_breakpoint) {
+        padding-block: m.px-to-vw(64px) m.px-to-vw(32px);
+        padding-inline: m.px-to-vw(120px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        padding-block: 48px 24px;
+        padding-inline: 24px;
+    }
+
+    &__container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 2.2fr 1fr 1.5fr;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(64px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 40px;
+        }
+
+        @media (max-width: v.$ipad) {
+            grid-template-columns: 1fr;
+            gap: 36px;
+        }
+    }
+
+    /* Columna 1: Marca & Descripción */
+    &__brand {
+        display: flex;
+        flex-direction: column;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(20px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 16px;
+        }
+    }
+
+    &__logo {
+        display: inline-block;
+
+        @media (min-width: v.$main_breakpoint) {
+            width: m.px-to-vw(240px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            width: 190px;
+        }
+
+        &-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        &-text {
+            font-family: v.$font-family-outfit-bold;
+            font-size: 1.25rem;
+            color: v.$white;
+        }
+    }
+
+    &__description {
+        font-family: v.$font-family-dmsans;
+        color: #A0A5B1;
+        margin: 0;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(14px);
+            line-height: m.px-to-vw(22px);
+            max-width: m.px-to-vw(420px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 14px;
+            line-height: 22px;
+        }
+    }
+
+    &__socials {
+        display: flex;
+        align-items: center;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(12px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 10px;
+        }
+    }
+
+    &__social-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(255, 255, 255, 0.08);
+        color: v.$white;
+        border-radius: 50%;
+        transition: all 0.25s ease;
+        text-decoration: none;
+
+        @media (min-width: v.$main_breakpoint) {
+            width: m.px-to-vw(36px);
+            height: m.px-to-vw(36px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            width: 34px;
+            height: 34px;
+        }
+
+        &:hover {
+            background-color: v.$orange-color;
+            transform: translateY(-2px);
+        }
+    }
+
+    /* Columnas Generales (Categorías, Contacto) */
+    &__col {
+        display: flex;
+        flex-direction: column;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(20px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 16px;
+        }
+    }
+
+    &__title {
+        font-family: v.$font-family-outfit-bold;
+        color: v.$white;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin: 0;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(14px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 14px;
+        }
+    }
+
+    &__menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(10px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 10px;
+        }
+    }
+
+    &__link {
+        font-family: v.$font-family-dmsans;
+        color: #A0A5B1;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        display: inline-block;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(14px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 14px;
+        }
+
+        &:hover {
+            color: v.$orange-color;
+        }
+    }
+
+    /* Datos de Contacto con Iconos */
+    &__info {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+
+        @media (min-width: v.$main_breakpoint) {
+            gap: m.px-to-vw(12px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            gap: 12px;
+        }
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-family: v.$font-family-dmsans;
+            color: #A0A5B1;
+
+            @media (min-width: v.$main_breakpoint) {
+                font-size: m.px-to-vw(14px);
+                line-height: m.px-to-vw(20px);
+            }
+
+            @media (max-width: v.$main_breakpoint) {
+                font-size: 14px;
+                line-height: 20px;
+            }
+
+            a {
+                color: #A0A5B1;
+                text-decoration: none;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: v.$orange-color;
+                }
+            }
+        }
+
+        &-icon {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: v.$orange-color;
+        }
+    }
+
+    &__legal {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        @media (min-width: v.$main_breakpoint) {
+            margin-top: m.px-to-vw(8px);
+            padding-top: m.px-to-vw(16px);
+            gap: m.px-to-vw(8px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            margin-top: 8px;
+            padding-top: 16px;
+            gap: 8px;
+        }
+    }
+
+    /* Sub-footer Copyright */
+    &__bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+
+        @media (min-width: v.$main_breakpoint) {
+            margin-top: m.px-to-vw(56px);
+            padding-top: m.px-to-vw(24px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            margin-top: 40px;
+            padding-top: 20px;
+        }
+    }
+
+    &__copyright {
+        font-family: v.$font-family-dmsans;
+        color: #717784;
+        margin: 0;
+
+        @media (min-width: v.$main_breakpoint) {
+            font-size: m.px-to-vw(13px);
+        }
+
+        @media (max-width: v.$main_breakpoint) {
+            font-size: 13px;
+        }
+    }
 }

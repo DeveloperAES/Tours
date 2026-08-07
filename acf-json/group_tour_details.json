@@ -3,22 +3,39 @@
     "title": "Detalles del Tour",
     "fields": [
         {
+            "key": "field_tour_tab_basic",
+            "label": "Datos Básicos",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
             "key": "field_ubicacion_corta",
             "label": "Ubicación Corta",
             "name": "ubicacion_corta",
             "aria-label": "",
             "type": "text",
-            "instructions": "Ubicación breve para mostrar en la tarjeta del tour (Ej: Oxapampa, Pozuzo, La Merced - Chanchamayo). Si se deja vacío, usará las etiquetas o categorías del producto.",
-            "required": 0,
-            "conditional_logic": 0,
+            "instructions": "Ubicación breve para la tarjeta y la página del tour (Ej: Oxapampa, Pozuzo).",
+            "required": false,
+            "conditional_logic": false,
             "wrapper": {
-                "width": "33",
+                "width": "25",
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "maxlength": "",
+            "default_value": "Oxapampa",
             "placeholder": "Ej: Oxapampa",
+            "maxlength": "",
             "prepend": "",
             "append": ""
         },
@@ -28,17 +45,17 @@
             "name": "duracion_texto",
             "aria-label": "",
             "type": "text",
-            "instructions": "Texto de duración (Ej: 1 día, Medio día, 2 días \/ 1 noche).",
-            "required": 0,
-            "conditional_logic": 0,
+            "instructions": "Texto de duración (Ej: 1 día, 2 días \/ 1 noche).",
+            "required": false,
+            "conditional_logic": false,
             "wrapper": {
-                "width": "33",
+                "width": "25",
                 "class": "",
                 "id": ""
             },
             "default_value": "1 día",
+            "placeholder": "Ej: 1 día",
             "maxlength": "",
-            "placeholder": "Ej: 2 días \/ 1 noche",
             "prepend": "",
             "append": ""
         },
@@ -48,19 +65,315 @@
             "name": "capacidad_texto",
             "aria-label": "",
             "type": "text",
-            "instructions": "Rango de personas o capacidad (Ej: 2 a 18 personas).",
-            "required": 0,
-            "conditional_logic": 0,
+            "instructions": "Capacidad recomendada (Ej: 2 a 18 personas).",
+            "required": false,
+            "conditional_logic": false,
             "wrapper": {
-                "width": "34",
+                "width": "25",
                 "class": "",
                 "id": ""
             },
             "default_value": "2 a 18 personas",
-            "maxlength": "",
             "placeholder": "Ej: 2 a 18 personas",
+            "maxlength": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_dificultad_texto",
+            "label": "Nivel de Dificultad",
+            "name": "dificultad_texto",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "Fácil": "Fácil",
+                "Moderado": "Moderado",
+                "Exigente": "Exigente"
+            },
+            "default_value": "Fácil",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "return_format": "value"
+        },
+        {
+            "key": "field_tour_tab_highlights",
+            "label": "Lo mejor de este tour",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_lo_mejor_del_tour",
+            "label": "Puntos Destacados del Tour",
+            "name": "lo_mejor_del_tour",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Agregar Punto Destacado",
+            "min": 0,
+            "max": 0,
+            "rows_per_page": 20,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_highlight_item_text",
+                    "label": "Descripción \/ Punto Destacado",
+                    "name": "item_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "Ej: Plaza y catedral de madera de Oxapampa",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_lo_mejor_del_tour"
+                }
+            ]
+        },
+        {
+            "key": "field_tour_tab_itinerary",
+            "label": "Itinerario",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_itinerario",
+            "label": "Pasos del Itinerario",
+            "name": "itinerario",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Agregar Paso al Itinerario",
+            "min": 0,
+            "max": 0,
+            "rows_per_page": 20,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_itinerary_hora",
+                    "label": "Hora (Ej: 06:00)",
+                    "name": "hora",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "20",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_itinerario"
+                },
+                {
+                    "key": "field_itinerary_titulo",
+                    "label": "Título del Paso",
+                    "name": "titulo",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "80",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_itinerario"
+                },
+                {
+                    "key": "field_itinerary_descripcion",
+                    "label": "Descripción",
+                    "name": "descripcion",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "rows": 2,
+                    "default_value": "",
+                    "new_lines": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "parent_repeater": "field_itinerario"
+                }
+            ]
+        },
+        {
+            "key": "field_tour_tab_inclusions",
+            "label": "Incluye \/ No Incluye",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_lo_que_incluye",
+            "label": "Lo que Incluye",
+            "name": "lo_que_incluye",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Agregar ítem Incluido",
+            "min": 0,
+            "max": 0,
+            "rows_per_page": 20,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_incluye_item_text",
+                    "label": "Ítem Incluido",
+                    "name": "item_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "Ej: Movilidad turística",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_lo_que_incluye"
+                }
+            ]
+        },
+        {
+            "key": "field_no_incluye",
+            "label": "Lo que NO Incluye",
+            "name": "no_incluye",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Agregar ítem NO Incluido",
+            "min": 0,
+            "max": 0,
+            "rows_per_page": 20,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_no_incluye_item_text",
+                    "label": "Ítem NO Incluido",
+                    "name": "item_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "Ej: Almuerzo",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_no_incluye"
+                }
+            ]
         }
     ],
     "location": [
@@ -79,7 +392,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Campos personalizados de ACF para productos WooCommerce (Tours y Paquetes de Viaje).",
+    "description": "Campos personalizados de ACF para tours y paquetes de viaje en WooCommerce.",
     "show_in_rest": 0,
-    "modified": 1785979239
+    "modified": 1786064784
 }

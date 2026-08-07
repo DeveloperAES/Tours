@@ -104,9 +104,9 @@
         margin-top: 54px;
     }
 
-    @media (max-width: v.$tablet) {
-        margin-top: 36px;
-    }
+    // @media (max-width: v.$tablet) {
+    //     margin-top: 36px;
+    // }
 }
 
 @mixin svg20 {
@@ -208,6 +208,60 @@
 
     @media (max-width: v.$tablet) {
         margin-bottom: 8px;
+    }
+}
+
+@mixin mt16 {
+    @media (min-width: v.$main_breakpoint) {
+        margin-top: px-to-vw(16px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        margin-top: 16px;
+    }
+
+    @media (max-width: v.$laptop) {
+        margin-top: 14px;
+    }
+
+    @media (max-width: v.$tablet) {
+        margin-top: 12px;
+    }
+}
+
+@mixin mb16 {
+    @media (min-width: v.$main_breakpoint) {
+        margin-bottom: px-to-vw(16px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        margin-bottom: 16px;
+    }
+
+    @media (max-width: v.$laptop) {
+        margin-bottom: 14px;
+    }
+
+    @media (max-width: v.$tablet) {
+        margin-bottom: 12px;
+    }
+}
+
+@mixin mt24 {
+    @media (min-width: v.$main_breakpoint) {
+        margin-top: px-to-vw(24px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        margin-top: 20px;
+    }
+
+    @media (max-width: v.$laptop) {
+        margin-top: 16px;
+    }
+
+    @media (max-width: v.$tablet) {
+        margin-top: 12px;
     }
 }
 
@@ -398,6 +452,24 @@
             padding-bottom: 40px;
         }
     }
+
+    @media (max-width: v.$tablet) {
+        @if $left {
+            padding-left: 4%;
+        }
+
+        @if $right {
+            padding-right: 4%;
+        }
+
+        @if $top {
+            padding-top: 40px;
+        }
+
+        @if $bottom {
+            padding-bottom: 40px;
+        }
+    }
 }
 
 @mixin padding-block-100($top: true, $bottom: true, $left: false, $right: false) {
@@ -507,9 +579,10 @@
 @mixin heading1($fontFamily: v.$font-family-outfit-extra) {
 
     color: v.$white;
+    font-family: $fontFamily;
 
     @media (min-width: v.$main_breakpoint) {
-        font-family: $fontFamily;
+
         font-size: px-to-vw(60px);
         line-height: px-to-vw(63px);
         letter-spacing: px-to-vw(-1.2px);
@@ -526,10 +599,17 @@
         line-height: 42px;
     }
 
-    @media (max-width: v.$tablet) {
-        font-size: 20px;
-        line-height: 24px;
+    @media (max-width: v.$ipad) {
+        font-size: 30px;
+        line-height: 32px;
     }
+
+    // @media (max-width: v.$tablet) {
+    //     font-size: 24px;
+    //     line-height: 28px;
+    // }
+
+
 }
 
 @mixin heading2($fontFamily: v.$font-family-outfit-extra, $color: v.$text-color) {
@@ -582,9 +662,37 @@
         line-height: 1.2em;
     }
 
+    // @media (max-width: v.$tablet) {
+    //     font-size: 14px;
+    //     line-height: 1.3em;
+    // }
+}
+
+@mixin heading4($fontFamily: v.$font-family-outfit-bold, $color: v.$text-header-color) {
+    color: $color;
+    font-family: $fontFamily;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-size: px-to-vw(36px);
+        line-height: px-to-vw(40px);
+        letter-spacing: px-to-vw(-0.72px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 30px;
+        line-height: 36px;
+        letter-spacing: -0.6px;
+    }
+
+    @media (max-width: v.$laptop) {
+        font-size: 24px;
+        line-height: 28px;
+    }
+
     @media (max-width: v.$tablet) {
-        font-size: 14px;
-        line-height: 1.3em;
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: -0.72px;
     }
 }
 
@@ -653,6 +761,26 @@
     }
 }
 
+@mixin bodyTextFs14($fontFamily: v.$font-family-dmsans, $color: v.$text-header-color) {
+    font-family: $fontFamily;
+    color: $color;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-size: px-to-vw(14px);
+        line-height: px-to-vw(20px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    @media (max-width: v.$tablet) {
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
+
 @mixin bodyTextFs16($fontFamily: v.$font-family-dmsans, $color: v.$gray-color) {
     font-family: $fontFamily;
     color: $color;
@@ -694,6 +822,28 @@
     }
 }
 
+@mixin bodyTextFs20($fontFamily: v.$font-family-outfit-bold, $color: v.$text-header-color) {
+    font-family: $fontFamily;
+    color: $color;
+
+    @media (min-width: v.$main_breakpoint) {
+        font-size: px-to-vw(20px);
+        line-height: px-to-vw(28px);
+        letter-spacing: px-to-vw(-0.4px);
+    }
+
+    @media (max-width: v.$main_breakpoint) {
+        font-size: 18px;
+        line-height: 26px;
+        letter-spacing: -0.36px;
+    }
+
+    @media (max-width: v.$tablet) {
+        font-size: 16px;
+        line-height: 24px;
+    }
+}
+
 @mixin bodyTextFs24($fontFamily: v.$font-family-outfit-extra, $color: v.$orange-color) {
     font-family: $fontFamily;
     color: $color;
@@ -715,6 +865,8 @@
         line-height: 26px;
     }
 }
+
+
 
 @mixin btn($bg: v.$orange-color, $color: v.$white) {
     display: inline-flex;

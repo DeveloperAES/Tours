@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Checkout Form Template Override (WooCommerce Multi-Step Tour Booking)
  *
@@ -18,6 +19,17 @@ if (!$checkout->is_registration_enabled() && $checkout->is_registration_required
 // Obtener extras dinámicos desde ACF para los productos que están en el carrito
 $cart_items = WC()->cart->get_cart();
 $dynamic_extras = [];
+$tour_capacity = '2 a 18 personas';
+
+if (!empty($cart_items)) {
+    $first_cart_item = reset($cart_items);
+    $c_product_id = $first_cart_item['product_id'];
+    if (function_exists('get_field')) {
+        if (get_field('capacidad_texto', $c_product_id)) {
+            $tour_capacity = get_field('capacidad_texto', $c_product_id);
+        }
+    }
+}
 
 foreach ($cart_items as $cart_item) {
     $product_id = $cart_item['product_id'];
@@ -35,7 +47,7 @@ if (empty($dynamic_extras)) {
         [
             'nombre_extra'      => 'Almuerzos típicos',
             'precio_extra'      => 35,
-            'descripcion_extra' => 'Menú de la selva en cada día de tour (Juane, cecina o trucha).'
+            'descripcion_extra' => 'Menú de la selva en cada día de tour (juane, cecina o trucha).'
         ],
         [
             'nombre_extra'      => 'Pack de fotos y dron',
@@ -67,18 +79,36 @@ if (empty($dynamic_extras)) {
         <form name="checkout" method="post" class="checkout woocommerce-checkout checkout-page__form" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
 
             <div class="checkout-page__layout">
-                
+
                 <!-- Columna Izquierda: Los Pasos de Reserva -->
                 <div class="checkout-page__steps">
 
-                    <!-- PASO 1: Fecha de salida con Calendario Inline (Figma Style) -->
+                    <div class="checkout-page__head">
+                        <h2 class="checkout-page__head-title">
+                            <?php
+                            if (!empty($cart_items)) {
+                                $last_item = end($cart_items);
+                                $product_id = $last_item['product_id'];
+                                $product = $last_item['data'];
+                                $product_name = $product->get_name();
+
+                                echo 'Reservar: ' . esc_html($product_name);
+                            }
+                            ?>
+                        </h2>
+                        <p class="checkout-page__head-information">
+                            Elige tu fecha, cuántos viajan y qué quieres incluir. El precio se calcula al instante, con recargo solo si tu fecha cae en temporada alta.
+                        </p>
+                    </div>
+
+                    <!-- PASO 1: Fecha de salida con Calendario Inline -->
                     <div class="checkout-step">
                         <div class="checkout-step__header">
                             <span class="checkout-step__number">1</span>
                             <h2 class="checkout-step__title">Elige la fecha de salida</h2>
                         </div>
                         <div class="checkout-step__content checkout-step__content--flex">
-                            
+
                             <!-- Contenedor del Calendario Inline Flatpickr -->
                             <div class="checkout-calendar-wrap">
                                 <input type="hidden" name="tour_travel_date" id="tour_travel_date" required>
@@ -88,11 +118,11 @@ if (empty($dynamic_extras)) {
                             <!-- Leyenda Informativa de Fecha Seleccionada y Recargos -->
                             <div class="checkout-seasons-box">
                                 <div class="checkout-seasons-box__selected">
-                                    <span class="checkout-seasons-box__icon">📅</span>
+                                    <span class="checkout-seasons-box__icon icon icon--calendar-orange"></span>
                                     <span id="selected_date_display" class="checkout-seasons-box__date-text">Sin fecha seleccionada</span>
                                 </div>
 
-                                <?php 
+                                <?php
                                 $current_product_id = null;
                                 foreach (WC()->cart->get_cart() as $c_item) {
                                     $current_product_id = $c_item['product_id'];
@@ -116,16 +146,33 @@ if (empty($dynamic_extras)) {
                         </div>
                     </div>
 
-                    <!-- PASO 2: Pasajeros -->
+                    <!-- PASO 2: Pasajeros (Figma Layout con Stepper Incremental) -->
                     <div class="checkout-step">
                         <div class="checkout-step__header">
                             <span class="checkout-step__number">2</span>
                             <h2 class="checkout-step__title">¿Cuántos viajan?</h2>
                         </div>
                         <div class="checkout-step__content">
-                            <div class="checkout-step__field">
-                                <label for="tour_passengers">Cantidad de personas *</label>
-                                <input type="number" name="tour_passengers" id="tour_passengers" class="checkout-step__input" value="1" min="1" max="30" required>
+                            <div class="checkout-passengers-box">
+                                <div class="checkout-passengers-box__row">
+                                    <div class="checkout-passengers-box__info">
+                                        <span class="checkout-passengers-box__label">Personas</span>
+                                        <span class="checkout-passengers-box__sublabel">Número de viajeros</span>
+                                    </div>
+                                    <div class="checkout-stepper">
+                                        <button type="button" class="checkout-stepper__btn checkout-stepper__btn--minus" id="passengers_minus" aria-label="Disminuir personas">
+                                            <svg width="12" height="2" viewBox="0 0 12 2" fill="none"><path d="M1 1H11" stroke="#0B1538" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                        </button>
+                                        <input type="number" name="tour_passengers" id="tour_passengers" class="checkout-stepper__input" value="1" min="1" max="30" readonly required>
+                                        <button type="button" class="checkout-stepper__btn checkout-stepper__btn--plus" id="passengers_plus" aria-label="Aumentar personas">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#0B1538" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="checkout-passengers-box__capacity">
+                                    <i class="icon icon--users" aria-hidden="true"></i>
+                                    <span>Capacidad de este tour: <?php echo esc_html($tour_capacity); ?>.</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -137,13 +184,13 @@ if (empty($dynamic_extras)) {
                             <h2 class="checkout-step__title">Hospedaje y extras</h2>
                         </div>
                         <div class="checkout-step__content checkout-step__content--grid">
-                            <?php foreach ($dynamic_extras as $extra) : 
+                            <?php foreach ($dynamic_extras as $extra) :
                                 $nombre = $extra['nombre_extra'] ?? '';
                                 $precio = $extra['precio_extra'] ?? 0;
                                 $desc = $extra['descripcion_extra'] ?? '';
-                                
+
                                 if (empty($nombre)) continue;
-                                
+
                                 $extra_value = base64_encode(json_encode([
                                     'nombre' => $nombre,
                                     'precio' => $precio
@@ -214,7 +261,7 @@ if (empty($dynamic_extras)) {
                 <div class="checkout-page__sidebar">
                     <div class="checkout-summary">
                         <h3 class="checkout-summary__title">Resumen de tu reserva</h3>
-                        
+
                         <div id="order_review" class="woocommerce-checkout-review-order">
                             <?php do_action('woocommerce_checkout_order_review'); ?>
                         </div>
@@ -230,45 +277,74 @@ if (empty($dynamic_extras)) {
 
 <?php do_action('woocommerce_after_checkout_form', $checkout); ?>
 
-<!-- Script de Inicialización de Flatpickr Inline -->
+<!-- Script de Inicialización de Flatpickr Inline y Stepper -->
 <script type="text/javascript">
-jQuery(document).ready(function($) {
-    const spanishLocale = {
-        firstDayOfWeek: 1,
-        weekdays: {
-            shorthand: ['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'],
-            longhand: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'],
-        },
-        months: {
-            shorthand: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
-            longhand: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
-        },
-    };
+    jQuery(document).ready(function($) {
+        const spanishLocale = {
+            firstDayOfWeek: 1,
+            weekdays: {
+                shorthand: ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'],
+                longhand: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+            },
+            months: {
+                shorthand: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+                longhand: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+            },
+        };
 
-    if (typeof flatpickr !== 'undefined') {
-        flatpickr("#tour_calendar_inline", {
-            inline: true,
-            minDate: "today",
-            locale: spanishLocale,
-            dateFormat: "Y-m-d",
-            onChange: function(selectedDates, dateStr, instance) {
-                $("#tour_travel_date").val(dateStr);
-                
-                if (selectedDates.length > 0) {
-                    const dateObj = selectedDates[0];
-                    const options = { day: 'numeric', month: 'long', year: 'numeric' };
-                    const formattedDisplay = dateObj.toLocaleDateString('es-ES', options);
-                    $("#selected_date_display").text(formattedDisplay).css({"color": "#F26900", "font-weight": "700"});
+        if (typeof flatpickr !== 'undefined') {
+            flatpickr("#tour_calendar_inline", {
+                inline: true,
+                minDate: "today",
+                locale: spanishLocale,
+                dateFormat: "Y-m-d",
+                onChange: function(selectedDates, dateStr, instance) {
+                    $("#tour_travel_date").val(dateStr);
+
+                    if (selectedDates.length > 0) {
+                        const dateObj = selectedDates[0];
+                        const options = {
+                            weekday: 'long',
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        };
+                        const formattedDisplay = dateObj.toLocaleDateString('es-ES', options);
+                        $("#selected_date_display").text(formattedDisplay).css({
+                            "color": "#0B1538",
+                            "font-weight": "700"
+                        });
+                    }
+
+                    // Actualizar WooCommerce Checkout vía AJAX
+                    $(document.body).trigger('update_checkout');
                 }
-                
-                // Actualizar WooCommerce Checkout vía AJAX
-                $(document.body).trigger('update_checkout');
+            });
+        }
+
+        // Stepper para Cantidad de Personas
+        $(document).on('click', '#passengers_minus', function(e) {
+            e.preventDefault();
+            let $input = $('#tour_passengers');
+            let val = parseInt($input.val()) || 1;
+            if (val > 1) {
+                $input.val(val - 1).trigger('change');
             }
         });
-    }
 
-    $(document).on('change input', '#tour_passengers, input[name="tour_extras[]"]', function() {
-        $(document.body).trigger('update_checkout');
+        $(document).on('click', '#passengers_plus', function(e) {
+            e.preventDefault();
+            let $input = $('#tour_passengers');
+            let val = parseInt($input.val()) || 1;
+            $input.val(val + 1).trigger('change');
+        });
+
+        $(document).on('change', 'input[name="tour_extras[]"]', function() {
+            $(this).closest('.checkout-extra-card').toggleClass('checkout-extra-card--selected', this.checked);
+        });
+
+        $(document).on('change input', '#tour_passengers, input[name="tour_extras[]"]', function() {
+            $(document.body).trigger('update_checkout');
+        });
     });
-});
 </script>

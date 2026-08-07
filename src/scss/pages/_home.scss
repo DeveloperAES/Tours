@@ -18,6 +18,12 @@
         @include m.padding-block-100;
         @include m.padding-inline-376;
 
+        @include m.spacing-top-76;
+
+        @media (max-width: v.$ipad) {
+            min-height: 60vh;
+        }
+
         .linear-gradient {
             position: absolute;
             top: 0;
@@ -366,6 +372,11 @@
                 border-radius: 16px;
             }
 
+            @media (max-width: v.$tablet) {
+                padding: 16px;
+            }
+
+
             &-title {
                 @include m.bodyTextFs16;
                 font-family: v.$font-family-outfit-bold;
@@ -634,14 +645,15 @@
 
     &__image-wrap {
         display: block;
+        width: 100%;
         overflow: hidden;
 
         @media (min-width: v.$main_breakpoint) {
-            width: px-to-vw(260px);
+            height: m.px-to-vw(220px);
         }
 
         @media (max-width: v.$main_breakpoint) {
-            width: 260px;
+            height: 220px;
         }
     }
 
@@ -726,13 +738,34 @@
         background-image: url('../../images/icons/shield.svg');
     }
 
+    &--shield-green {
+        background-image: url('../../images/icons/shield-green.svg');
+    }
+
     &--credit-card {
         background-image: url('../../images/icons/credit-card.svg');
+    }
+
+    &--credit-card-orange {
+        background-image: url('../../images/icons/credit-card-orange.svg');
     }
 
     &--message {
         background-image: url('../../images/icons/message.svg');
     }
+
+    &--message-white {
+        background-image: url('../../images/icons/message-white.svg');
+    }
+
+    &--calendar-white {
+        background-image: url('../../images/icons/calendar-white.svg');
+    }
+
+    &--calendar-orange {
+        background-image: url('../../images/icons/calendar-orange.svg');
+    }
+
 
     &--compass {
         background-image: url('../../images/icons/compass.svg');
@@ -744,6 +777,10 @@
 
     &--heart {
         background-image: url('../../images/icons/heart.svg');
+    }
+
+    &--level {
+        background-image: url('../../images/icons/level.svg');
     }
 }
 

@@ -30,6 +30,13 @@ add_filter('woocommerce_add_to_cart_redirect', function() {
 });
 
 /**
+ * Personalizar el texto del botón de compra en la página de producto
+ */
+add_filter('woocommerce_product_single_add_to_cart_text', function() {
+    return 'Reservar online';
+});
+
+/**
  * Encolar scripts o estilos adicionales si son necesarios para WooCommerce
  */
 add_action('wp_enqueue_scripts', function() {

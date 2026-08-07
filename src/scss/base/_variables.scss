@@ -63,12 +63,14 @@
 $breakpoints: (
     phone: 480px,
     tablet: 768px,
+    ipad: 1024px,
     laptop: 1200px,
     main_breakpoint: 1440px,
 );
 // Para usar sin map, si lo prefieres también
 $phone: map-get($breakpoints, phone);
 $tablet: map-get($breakpoints, tablet);
+$ipad: map-get($breakpoints, ipad);
 $laptop: map-get($breakpoints, laptop);
 $main_breakpoint: map-get($breakpoints, main_breakpoint);
 // Un px por debajo de $laptop para evitar solapamiento min/max-width en 1200px.
@@ -97,3 +99,4 @@ $orange-color: #F26900;
 $blue-color: #0B1538;
 $gray-color: #535B6C;
 $border-color: #E3DDD3;
+$bg-orange-ligth: #FFECC9;
